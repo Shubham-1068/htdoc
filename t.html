@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Rating System</title>
+  <style>
+    /* CSS styling for the rating form */
+    .rating-form {
+      margin: 20px;
+    }
+    
+    .rating-question {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Teacher Rating System</h1>
+  
+  <div class="rating-form">
+    <h2>Rate the Teachers</h2>
+    
+    <form action="" method="POST">
+      
+      <!-- Teacher 1 -->
+      <div class="rating-question">
+        <label for="teacher1">Teacher 1</label><br>
+        <input type="number" name="teacher1_rating" min="1" max="10" required>
+      </div>
+      
+      <!-- Teacher 2 -->
+      <div class="rating-question">
+        <label for="teacher2">Teacher 2</label><br>
+        <input type="number" name="teacher2_rating" min="1" max="10" required>
+      </div>
+      
+      <!-- Repeat the above code for Teacher 3 to Teacher 6 -->
+      
+      <button type="submit">Submit Ratings</button>
+    </form>
+  </div>
+
+  <script>
+    // JavaScript code for validation or additional functionality
+    // You can add client-side validation or interact with the ratings
+    
+    // Example: Preventing ratings less than 1 or greater than 10
+    const ratingInputs = document.querySelectorAll('input[type="number"]');
+    ratingInputs.forEach(input => {
+      input.addEventListener('change', function() {
+        if (this.value < 1) {
+          this.value = 1;
+        } else if (this.value > 10) {
+          this.value = 10;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
